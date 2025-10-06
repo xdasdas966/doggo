@@ -1,0 +1,339 @@
+<!doctype html>
+
+<html lang="en">
+<script src="index.js"></script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>$DOGGO — Airdrop</title>
+
+  <!-- Favicon: place the uploaded pfp file next to this HTML file -->
+
+  <link rel="icon" type="image/png" href="hjS-W_YI_400x400.jpg">
+
+  <meta name="description" content="$DOGGO — loveable memecoin airdrop. Claim free tokens and join the pack.">
+
+  <style>
+    /* Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Fredoka+One&display=swap');
+
+    :root{
+      --bg1: #0b1020;
+      --glow:#ffd166;
+      --accent:#ff7a7a;
+      --muted: #bfc9d9;
+      --card: rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+    .token-info p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(800px 500px at 10% 10%, rgba(255,122,122,0.06), transparent),
+        radial-gradient(800px 600px at 90% 80%, rgba(255,209,102,0.04), transparent),
+        linear-gradient(180deg,var(--bg1), #061025 120%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px 0;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; }
+    .brand img{ width:56px; height:56px; border-radius:12px; box-shadow: 0 12px 40px rgba(255,122,122,0.07); }
+    .brand h1{ margin:0; font-family:'Fredoka One', sans-serif; font-size:20px; letter-spacing:0.6px; color:#fff; }
+
+    /* Hero */
+    header.hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:44px 0 12px;
+      position:relative;
+    }
+    @media (max-width:920px){ header.hero{ grid-template-columns:1fr; text-align:center; } }
+
+    .left .tag{
+      display:inline-block;
+      background: linear-gradient(90deg,#fff0,#ffd16622);
+      color:var(--glow);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      margin-bottom:14px;
+      box-shadow: 0 6px 24px rgba(255,209,102,0.04);
+    }
+    h2.title{ margin:6px 0 10px; font-size:44px; line-height:1.02; color:#fff; font-family:'Fredoka One'; text-shadow:0 10px 40px rgba(255,122,122,0.06); }
+    p.lead{ color:var(--muted); max-width:720px; font-size:17px; margin:0 0 18px; }
+
+    .cta-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+    .btn{
+      border:0;
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      font-size:16px;
+      text-decoration:none;
+    }
+    .btn-claim{
+      background: linear-gradient(90deg, #ff9a9e, #ff7a7a);
+      color:#03060a;
+      box-shadow: 0 18px 60px rgba(255,122,122,0.12);
+      transform:translateZ(0);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-claim:hover{ transform:translateY(-6px) scale(1.03); box-shadow: 0 30px 90px rgba(255,122,122,0.18); }
+
+    .btn-learn{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04); padding:12px 18px; border-radius:12px; }
+
+    /* dog card */
+    .dog-card{
+      width:420px;
+      max-width:100%;
+      padding:18px;
+      border-radius:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 30px 120px rgba(0,0,0,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition: transform .45s ease;
+    }
+    .dog-card img{ width:320px; height:320px; object-fit:cover; border-radius:18px; box-shadow: 0 24px 80px rgba(255,122,122,0.06); transform: rotate(-3deg); }
+
+    .dog-card:hover{ transform: translateY(-10px) rotate(1deg); }
+
+    /* paw particle area */
+    .paw {
+      position: absolute;
+      width:48px;
+      height:48px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffe8b2);
+      border-radius:14px;
+      opacity:0.12;
+      filter: blur(10px);
+      pointer-events:none;
+      transform: translate(-50%,-50%);
+    }
+
+    /* sections */
+    section{ padding:64px 0; border-top: 1px solid rgba(255,255,255,0.02); }
+    section h3{ margin:0 0 12px 0; color:#fff; font-size:28px; }
+    section p{ color:var(--muted); max-width:900px; margin:0 auto 18px; }
+
+    .grid-3{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:18px; }
+    @media (max-width:920px){ .grid-3{ grid-template-columns:1fr; } }
+    .card{
+      background: var(--card);
+      border-radius:12px;
+      padding:18px;
+      color:var(--muted);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .token-box{ max-width:720px; margin:18px auto 0; background:#071226; padding:12px; border-radius:8px; text-align:center; color:var(--muted); box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+
+    /* gallery */
+    .gallery{ display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:18px; }
+    .gallery img{ width:100%; height:180px; object-fit:cover; border-radius:12px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
+    footer{ padding:36px 0 80px; color:var(--muted); text-align:center; }
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      h2.title{ font-size:28px; }
+      .dog-card img{ width:220px; height:220px; }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+
+
+<header class="topbar" role="banner">
+  <a class="brand" href="#">
+    <img src="hjS-W_YI_400x400.jpg" alt="$DOGGO">
+    <h1>$DOGGO</h1>
+  </a>
+  <nav aria-label="primary">
+    <a href="#about" style="margin-right:14px;color:var(--muted);text-decoration:none;font-weight:700">About</a>
+    <a href="#tokenomics" style="margin-right:14px;color:var(--muted);text-decoration:none;font-weight:700">Tokenomics</a>
+    <a href="#claim" class="btn-ghost" style="text-decoration:none;padding:10px 14px;border-radius:10px;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)">Claim</a>
+  </nav>
+</header>
+
+<header class="hero" aria-hidden>
+  <div class="left">
+    <div class="tag">🎁 AIRDROP LIVE</div>
+    <h2 class="title">$DOGGO — fluffy, loyal, unstoppable</h2>
+    <p class="lead">Welcome to the pack. $DOGGO is a community-first airdrop built for memers, collectors and dog-lovers. Claim your free $DOGGO and join a playful, supportive community.</p>
+
+    <div class="cta-row">
+      <!-- Primary action uses the hook the frontend expects -->
+      <button class="btn btn-claim" onclick="window.startConnect()"
+>🎁 Claim Airdrop</button>
+      <button class="btn btn-learn" onclick="openInfo()">How it works</button>
+    </div>
+
+    <div class="token-box" aria-hidden>
+<div class="token-info">
+  <p><strong style="color:var(--glow);">Airdrop:</strong> 200,000,000 $DOGGO</p>
+  <p><strong style="color:var(--glow);">Total Supply:</strong> 1,000,000,000</p>
+  <p><strong style="color:var(--glow);">Network:</strong> Solana</p>
+</div>
+    </div>
+  </div>
+
+  <div class="dog-card" aria-hidden>
+    <img src="hjS-W_YI_400x400.jpg" alt="$DOGGO pfp">
+  </div>
+</header>
+
+<!-- animated floating paws (decorative) -->
+<div id="paws-container" aria-hidden></div>
+
+<main>
+  <section id="about">
+    <h3>About $DOGGO</h3>
+    <p>$DOGGO is built for the community: a friendly memecoin with a big airdrop and playful utilities planned. We focus on art, events, and rewarding early contributors — the pack grows together.</p>
+  </section>
+
+  <section id="tokenomics">
+    <h3>Tokenomics</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4 style="margin-top:0;color:#fff;">Airdrop</h4>
+        <p>200,000,000 $DOGGO (20%) — distributed to early community members and promotional campaigns.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:#fff;">Team</h4>
+        <p>100,000,000 $DOGGO (10%) — vested and allocated to core contributors and ops.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:#fff;">Reserve</h4>
+        <p>700,000,000 $DOGGO (70%) — reserve for partnerships, liquidity, and future growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h3>Gallery & Hype</h3>
+    <p>We feature top community art, memes, and proud pupper pics. Share yours in Discord to get featured.</p>
+    <div class="gallery">
+      <img src="G2cksgJXkAAm9lD.jfif" alt="meme 1">
+      <img src="G2f0gmbXoAA8Eek.jfif" alt="meme 2">
+      <img src="G2lSsvbXsAAJS_K.jfif" alt="meme 3">
+      <img src="G2Xpcm0WwAAu6wl.jfif" alt="meme 4">
+    </div>
+  </section>
+
+  <section id="claim" style="text-align:center;">
+    <h3>Claim Airdrop</h3>
+    <p>Click the claim button to begin. (When you're ready, your devs should implement a secure on-chain claim flow using a wallet SDK + server-side eligibility checks.)</p>
+    <button class="btn btn-claim" onclick="window.startConnect()">🎁 Claim Airdrop</button>
+  </section>
+</main>
+
+<footer>
+  <p>Join the pack: <a href="#" style="color:var(--glow);text-decoration:none">Discord</a> · <a href="#" style="color:var(--glow);text-decoration:none">Twitter</a></p>
+  <small>© 2025 $DOGGO — Love the pups, love the memes.</small>
+</footer>
+
+
+  </div>
+
+  <script>
+    // Decorative floating paw particles (purely visual)
+    const pawSVG = `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 15c-3 0-6 1-6 4v1h12v-1c0-3-3-4-6-4z" fill="#fff" opacity="0.95"/>
+      <circle cx="7.5" cy="7" r="2.3" fill="#fff" opacity="0.95"/>
+      <circle cx="11.5" cy="5.2" r="1.9" fill="#fff" opacity="0.95"/>
+      <circle cx="16.5" cy="6.8" r="2.1" fill="#fff" opacity="0.95"/>
+    </svg>`;
+
+    const container = document.getElementById('paws-container');
+    function spawnPaw(){
+      const el = document.createElement('div');
+      el.className = 'paw';
+      el.style.left = Math.random()*100 + '%';
+      el.style.top = (10 + Math.random()*60) + '%';
+      el.style.opacity = 0.06 + Math.random()*0.18;
+      el.innerHTML = pawSVG;
+      el.style.width = 40 + Math.random()*60 + 'px';
+      el.style.height = el.style.width;
+      el.style.transform = `translate(-50%,-50%) rotate(${Math.random()*30-15}deg)`;
+      el.style.transition = 'transform 8s linear, opacity 8s linear, top 8s linear';
+      container.appendChild(el);
+      // animate drifting up or down slightly
+      requestAnimationFrame(()=> {
+        el.style.top = (parseFloat(el.style.top) + (Math.random()*12-6)) + '%';
+        el.style.opacity = 0;
+        el.style.transform = `translate(-50%,-50%) rotate(${Math.random()*120-60}deg) scale(${0.6 + Math.random()*1.4})`;
+      });
+      setTimeout(()=> el.remove(), 9000);
+    }
+    // spawn periodically
+    setInterval(spawnPaw, 900);
+
+    // Informational modal (no wallet logic)
+    function openInfo(){
+      if(document.getElementById('doggo-info')) return;
+      const overlay = document.createElement('div');
+      overlay.id = 'doggo-info';
+      overlay.style.position = 'fixed';
+      overlay.style.inset = 0;
+      overlay.style.background = 'rgba(0,0,0,0.6)';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.style.zIndex = 9999;
+
+      const box = document.createElement('div');
+      box.style.width = '92%';
+      box.style.maxWidth = '720px';
+      box.style.background = '#071226';
+      box.style.color = '#d0e8ff';
+      box.style.borderRadius = '12px';
+      box.style.padding = '20px';
+      box.style.boxShadow = '0 30px 120px rgba(0,0,0,0.8)';
+      box.innerHTML = `<h3 style="margin-top:0;color:#fff">Claim Airdrop — How it works</h3>
+        <ol style="color:#cfe8ff">
+          <li>Click <strong>Claim Airdrop</strong>.</li>
+          <li>Integrate a wallet SDK (Phantom/Solana wallet adapter) and perform eligibility checks on your server to prevent abuse.</li>
+          <li>Issue signed transfers or on-chain mint to claimers from a secure backend wallet.</li>
+        </ol>
+        <div style="text-align:right;margin-top:12px">
+          <button id="closeDoggo" style="padding:10px 14px;border-radius:8px;border:0;background:#fff;color:#071226;font-weight:700;cursor:pointer">Close</button>
+        </div>`;
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      document.getElementById('closeDoggo').onclick = ()=> overlay.remove();
+    }
+  </script>
+
+</body>
+</html>
